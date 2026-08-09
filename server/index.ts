@@ -1,5 +1,9 @@
 import "dotenv/config";
-import express, { type Request, type Response, type NextFunction } from "express";
+import express, {
+  type Request,
+  type Response,
+  type NextFunction,
+} from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
@@ -52,7 +56,12 @@ async function initializeApp() {
       const server = await registerRoutes(app);
 
       app.use(
-        (err: any, _req: Request, res: Response, _next: NextFunction) => {
+        (
+          err: any,
+          _req: Request,
+          res: Response,
+          _next: NextFunction,
+        ) => {
           const status = err.status || err.statusCode || 500;
           const message = err.message || "Internal Server Error";
 
@@ -61,9 +70,14 @@ async function initializeApp() {
         },
       );
 
-      if (app.get("env") === "development") {
+      // Local development only.
+      if (process.env.NODE_ENV === "development") {
         await setupVite(app, server);
-      } else {
+      }
+
+      // Do NOT let Express try to serve the frontend on Vercel.
+      // Vercel serves the files from /public itself.
+      else if (!process.env.VERCEL) {
         serveStatic(app);
       }
 
@@ -78,7 +92,8 @@ await initializeApp();
 
 export default app;
 
-// Only start a real HTTP server when running locally.
+// Local development only.
+// Vercel handles the HTTP server itself.
 if (process.env.NODE_ENV === "development") {
   const port = Number(process.env.PORT || 5000);
 
