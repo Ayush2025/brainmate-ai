@@ -92,12 +92,12 @@ await initializeApp();
 
 export default app;
 
-// Local development only.
-// Vercel handles the HTTP server itself.
-if (process.env.NODE_ENV === "development") {
+// Start a real HTTP server everywhere except Vercel
+// (Vercel handles the HTTP server itself via its serverless runtime).
+if (!process.env.VERCEL) {
   const port = Number(process.env.PORT || 5000);
 
-  app.listen(port, "localhost", () => {
-    log(`serving on http://localhost:${port}`);
+  app.listen(port, "0.0.0.0", () => {
+    log(`serving on port ${port}`);
   });
 }
