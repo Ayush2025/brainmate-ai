@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Ezoic Privacy Scripts -->
+    <script
+      src="https://cmp.gatekeeperconsent.com/min.js"
+      data-cfasync="false"
+    ></script>
+    <script
+      src="https://the.gatekeeperconsent.com/cmp.min.js"
+      data-cfasync="false"
+    ></script>
+
+    <!-- Ezoic Header Script -->
+    <script async src="//www.ezojs.com/ezoic/sa.min.js"></script>
+    <script>
+      window.ezstandalone = window.ezstandalone || {};
+      ezstandalone.cmd = ezstandalone.cmd || [];
+    </script>
+
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1"
+    />
+    <title>
+      BrainMate AI - Create AI Tutors from Your Content | AI-Powered Education
+      Platform
+    </title>
+    <meta
+      name="description"
+      content="Transform your educational content into intelligent AI tutors with 3D avatars, voice interaction, and personalized learning. Upload PDFs, videos, or documents to create engaging tutors instantly."
+    />
+    <meta
+      name="keywords"
+      content="AI tutor, education technology, AI teacher, online learning, personalized education, AI-powered tutoring, educational AI"
+    />
+    <meta name="author" content="BrainMate AI" />
+    <meta name="monetag" content="aafe62543b2b65244fa6b003abf4b174" />
+    <meta
+      name="ezoic-site-verification"
+      content="bWOtQ3hYrIAQLeW4QpXdZsdjR6BPXK"
+    />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://brainmate.online/" />
+    <meta
+      property="og:title"
+      content="BrainMate AI - Create AI Tutors from Your Content"
+    />
+    <meta
+      property="og:description"
+      content="Transform your educational content into intelligent AI tutors with 3D avatars, voice interaction, and personalized learning."
+    />
+    <meta property="og:image" content="https://brainmate.online/og-image.jpg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://brainmate.online/" />
+    <meta
+      property="twitter:title"
+      content="BrainMate AI - Create AI Tutors from Your Content"
+    />
+    <meta
+      property="twitter:description"
+      content="Transform your educational content into intelligent AI tutors with 3D avatars, voice interaction, and personalized learning."
+    />
+    <meta
+      property="twitter:image"
+      content="https://brainmate.online/og-image.jpg"
+    />
+
+    <link rel="canonical" href="https://brainmate.online/" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%236366f1'/%3E%3Cpath d='M35 35h30v10H35zM35 50h20v5H35zM35 60h25v5H35z' fill='white'/%3E%3C/svg%3E"
+    />
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4123359769480087"
+      crossorigin="anonymous"
+    ></script>
+    <!-- End Google AdSense -->
+
+    <!-- Service Worker Registration -->
+    <script>
+      const isLocalDevHost =
+        location.hostname === "localhost" ||
+        location.hostname === "127.0.0.1" ||
+        location.hostname === "::1";
+
+      if ("serviceWorker" in navigator && !isLocalDevHost) {
+        navigator.serviceWorker
+          .register("/sw.js")
+          .then(function (registration) {
+            console.log("SW registered with scope: ", registration.scope);
+          })
+          .catch(function (error) {
+            console.log("SW registration failed: ", error);
+          });
+      } else if ("serviceWorker" in navigator && isLocalDevHost) {
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          regs.forEach((reg) => reg.unregister());
+        });
+      }
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- This is a replit script which adds a banner on the top of the page when opened in development mode outside the replit environment -->
+    <script
+      type="text/javascript"
+      src="https://replit.com/public/js/replit-dev-banner.js"
+    ></script>
+  </body>
+</html>
